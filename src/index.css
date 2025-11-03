@@ -1,0 +1,87 @@
+/* Tailwind CSS base, components and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base theme aligning to design system */
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    /* Fundo claro para aplicativo moderno; amarelo vira cor de ação/destaque */
+    @apply bg-brand-surface text-brand-black antialiased;
+    margin: 0;
+    font-family: 'Inter', 'Roboto', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  }
+  a {
+    @apply text-brand-black hover:underline;
+  }
+}
+
+/* Utility components */
+@layer components {
+  /* Padrão global de botões: todos com fundo #E6D830, texto preto, fonte uniforme, estados hover/active consistentes */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 min-h-[44px] font-bold text-center transition-colors bg-brand-primary text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white hover:brightness-95 active:brightness-90 disabled:opacity-50;
+  }
+  .btn-primary {
+    /* Mantém o mesmo padrão para compatibilidade */
+    @apply btn;
+  }
+  .btn-outline {
+    /* Outline sem borda, apenas fundo transparente com texto destacado */
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 min-h-[44px] font-bold text-center transition-colors bg-transparent text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white hover:bg-brand-primary hover:bg-opacity-10 active:bg-brand-primary active:bg-opacity-20 disabled:opacity-50;
+  }
+  .btn-ghost {
+    /* Variante sutil para contextos especiais (ex.: toasts, barras de ferramentas) */
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 min-h-[44px] font-bold text-center transition-opacity bg-transparent text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white hover:opacity-80 active:opacity-70 disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-lg border bg-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-2;
+  }
+  .card-header {
+    @apply px-4 py-3 border-b flex items-center justify-between bg-white;
+  }
+  .card-body {
+    @apply p-4 bg-white;
+  }
+  .input {
+    @apply w-full rounded-md border px-3 py-3 min-h-[44px] outline-none focus:ring-2 focus:ring-brand-primary focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+  .select {
+    @apply w-full rounded-md border px-3 py-3 min-h-[44px] outline-none focus:ring-2 focus:ring-brand-primary bg-white focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+  .label {
+    @apply block text-sm font-medium mb-1;
+  }
+  .helper-text {
+    @apply mt-1 text-xs text-gray-500;
+  }
+  .error-text {
+    @apply mt-1 text-xs text-red-600;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold border;
+  }
+  .badge-brand {
+    @apply badge border-brand-black text-brand-black bg-white;
+  }
+  .badge-muted {
+    @apply badge border-brand-black text-brand-black bg-white;
+  }
+  .navbar {
+    @apply border-b bg-transparent;
+  }
+  .navbar-container {
+    @apply container mx-auto px-4 py-4 flex items-center justify-between;
+  }
+  /* Títulos de página padronizados */
+  .page-title {
+    @apply text-brand-black font-bold tracking-tight text-2xl md:text-3xl mt-2 mb-4;
+  }
+  /* Subtítulos de página padronizados */
+  .page-subtitle {
+    @apply text-gray-700 text-base md:text-lg mb-4;
+  }
+}
